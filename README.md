@@ -1,80 +1,83 @@
 # atlas-a2_ubuntu
 
-Custom Ubuntu 22.04 images for the **Atlas 200I DK A2** (Ascend 310B), maintained by **SCU Maker's Hardware Group**.
+**中文** | [English](README_EN.md)
 
-This repository holds release documentation and checksums. The image files themselves are not committed here because GitHub's file-size limits are smaller than the compressed images. See [Image distribution](#image-distribution).
+面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 镜像，由 **SCU Maker's Hardware Group** 维护。
 
-## Images
+本仓库用于保存发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
 
-| Variant | Release | Image base name | Status |
+## 镜像
+
+| 变体 | 发布日期 | 镜像基础名 | 状态 |
 | --- | --- | --- | --- |
-| Desktop | 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | Available |
-| Server | TBD | `atlas-a2-ubuntu_server_<YYYY_MM_DD>` | Planned |
+| 桌面版 | 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | 已发布 |
+| 服务器版 | 待定 | `atlas-a2-ubuntu_server_<YYYY_MM_DD>` | 计划中 |
 
-Release files use the `.img.gz` suffix, for example:
+发布文件使用 `.img.gz` 后缀，例如：
 
 `atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
 
-The naming convention is:
+镜像命名规则：
 
 `atlas-a2-ubuntu_<variant>_<YYYY_MM_DD>`
 
-## Desktop image - 2026-12-24
+## 桌面版镜像 - 2026-12-24
 
-A desktop Ubuntu 22.04 image for the Atlas 200I DK A2 with the Ascend NPU stack and SCU Maker customizations preloaded.
+面向 Atlas 200I DK A2 的 Ubuntu 22.04 桌面镜像，预装昇腾 NPU 软件栈和 SCU Maker 定制内容。
 
-### Included
+### 包含内容
 
-- Ubuntu 22.04 LTS, kernel `5.10.0+`, CANN `7.0.RC1` and the Ascend NPU runtime
-- GNOME desktop with a System Monitor NPU page and a top-bar NPU temperature indicator
-- YOLOv5n NPU demo at `/home/SCU_Maker/yolo_example`
-- Intel 8265 Wi-Fi support (compiled `iwlwifi` / `iwlmvm` modules and firmware)
-- CH340/CH341 USB-serial support, including CH340C
-- Hostname `SCU-Maker-A2`
-- SCU Maker login logo, Ascend-devkit banner and welcome message
-- Build dependencies, package caches and temporary logs removed
+- Ubuntu 22.04 LTS，内核 `5.10.0+`，CANN `7.0.RC1` 和昇腾 NPU 运行时
+- GNOME 桌面，包含 System Monitor NPU 页面和顶部栏 NPU 温度显示
+- 位于 `/home/SCU_Maker/yolo_example` 的 YOLOv5n NPU 示例
+- Intel 8265 Wi-Fi 支持（编译的 `iwlwifi` / `iwlmvm` 模块及固件）
+- CH340/CH341 USB 串口支持，包括 CH340C
+- 主机名 `SCU-Maker-A2`
+- SCU Maker 登录 Logo、Ascend-devkit 横幅和欢迎信息
+- 已清理构建依赖、软件包缓存和临时日志
 
-### Requirements
+### 硬件要求
 
-- Atlas 200I DK A2 (Ascend 310B)
-- microSD card: 32 GB minimum, 64 GB or larger recommended
-- Display, keyboard and mouse for desktop use, or SSH access
+- Atlas 200I DK A2（Ascend 310B）
+- microSD 卡：最小 32 GB，推荐 64 GB 或更大
+- 桌面使用需要显示器、键盘和鼠标，或通过 SSH 访问
 
-### Flash and first boot
+### 写入与首次启动
 
-1. Verify the image:
+1. 校验镜像：
    ```bash
    sha256sum -c atlas-a2-ubuntu_desktop_2026_12_24.img.gz.sha256
    ```
-2. Decompress: `gzip -dk atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
-3. Write the resulting `.img` to the microSD card with balenaEtcher, Rufus, or `dd`. Check the target device before writing.
-4. Insert the card into the Atlas 200I DK A2 and boot.
-5. Log in as `SCU_Maker` (or `root`) and change the default credentials immediately.
+2. 解压：`gzip -dk atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
+3. 使用 balenaEtcher、Rufus 或 `dd` 将得到的 `.img` 写入 microSD 卡。写入前确认目标设备正确。
+4. 将卡插入 Atlas 200I DK A2 并启动。
+5. 使用 `SCU_Maker`（或 `root`）登录，并立即修改默认密码。
 
-Detailed notes and the checksum are in [docs/releases/desktop_2026_12_24.md](docs/releases/desktop_2026_12_24.md).
+详细发布说明和校验值见 [docs/releases/desktop_2026_12_24.md](docs/releases/desktop_2026_12_24.md)。
 
-### Security notes
+### 安全提示
 
-The current desktop image contains a saved Wi-Fi profile from the build environment and default account passwords. Remove the saved Wi-Fi profile and change/reset the account passwords before distributing the image outside your group. The passwords are intentionally not stored in this repository.
+当前桌面版镜像包含构建环境保存的 Wi-Fi 配置和默认账户密码。若要向组外分发镜像，请先删除已保存的 Wi-Fi 配置并修改/重置账户密码。本仓库不会保存这些密码。
 
-## Server image (planned)
+## 服务器版镜像（计划中）
 
-A headless server variant is planned. It will use the same Ubuntu/NPU baseline without the desktop environment and follow the naming rule `atlas-a2-ubuntu_server_<YYYY_MM_DD>`. No release date is set yet.
+计划推出无桌面环境的服务器版镜像，沿用相同的 Ubuntu/NPU 基础环境，不使用桌面环境，并遵循 `atlas-a2-ubuntu_server_<YYYY_MM_DD>` 的命名规则。暂未确定发布日期。
 
-## Image distribution
+## 镜像分发
 
-GitHub's limits are too small for these images:
+GitHub 的限制不足以存放这些镜像：
 
-- Files in Git repositories: 100 MB per file (50 MB warning)
-- GitHub Releases: 2 GiB per asset
-- Git LFS free quota: too small for this image
+- Git 仓库中的单个文件：100 MB（50 MB 警告）
+- GitHub Releases：单个附件 2 GiB
+- Git LFS 免费额度：不足以保存该镜像
 
-The compressed desktop image is about 5.24 GiB (5,621,313,851 bytes), so image binaries are distributed separately. This repository only stores documentation and checksums.
+桌面版镜像压缩后约为 5.24 GiB（5,621,313,851 字节），因此镜像文件单独分发。本仓库只保存文档和校验值。
 
-## Repository layout
+## 仓库结构
 
 ```text
 README.md
+README_EN.md
 LICENSE
 .gitignore
 docs/
@@ -85,17 +88,17 @@ checksums/
   atlas-a2-ubuntu_desktop_2026_12_24.img.gz.sha256
 ```
 
-## Contributing and issues
+## 贡献与问题反馈
 
-Use the repository's issue tracker for image problems, documentation fixes and the server-edition roadmap. Include the board variant, image name and a short description of the test setup in bug reports.
+使用仓库的 Issue 跟踪器反馈镜像问题、文档修正和服务器版路线图。提交问题时请附上开发板型号、镜像名称和测试环境简介。
 
-## Credits
+## 致谢
 
 - SCU Maker's Hardware Group
-- StrayerSQH and Deepseek
-- Huawei Ascend / Atlas 200I DK A2 platform
-- Ubuntu and the open-source components included in the image
+- StrayerSQH 和 Deepseek
+- 华为昇腾 / Atlas 200I DK A2 平台
+- Ubuntu 以及镜像中包含的开源组件
 
-## License
+## 许可证
 
-MIT. See [LICENSE](LICENSE).
+MIT。详见 [LICENSE](LICENSE)。
