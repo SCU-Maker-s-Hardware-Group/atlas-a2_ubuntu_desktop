@@ -1,0 +1,21 @@
+# Image files are distributed outside GitHub.
+*.img
+*.img.gz
+*.img.xz
+*.raw
+*.raw.gz
+*.iso
+*.vmdk
+*.qcow2
+
+# Local build and debug output
+*.log
+*.bak
+*.orig
+*.tmp
+build/
+out/
+
+# OS metadata
+.DS_Store
+Thumbs.db
