@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="200">
+  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="250">
   &nbsp;&nbsp;&nbsp;
-  <img src="docs/images/ascend-logo.png" alt="Ascend" width="200">
+  <img src="docs/images/ascend-logo.png" alt="Ascend" width="250">
 </p>
 
 # atlas-a2_ubuntu_desktop
@@ -12,7 +12,7 @@ Custom Ubuntu 22.04 desktop images for the **Atlas 200I DK A2** (Ascend 310B), m
 
 This repository maintains release documentation and checksums for the desktop image. The image file itself is not committed here because GitHub's file-size limits are smaller than the compressed image. See [Image distribution](#image-distribution).
 
-![SCU-Maker-A2 desktop](docs/images/desktop.png)
+<p align="center"><img src="docs/images/desktop.png" alt="SCU-Maker-A2 desktop" width="250"></p>
 
 *SCU-Maker-A2 desktop: the GNOME desktop and the top-bar NPU temperature indicator.*
 
@@ -45,7 +45,7 @@ A desktop Ubuntu 22.04 image for the Atlas 200I DK A2 with the Ascend NPU stack 
 - SCU Maker login logo, Ascend-devkit banner and welcome message
 - Build dependencies, package caches and temporary logs removed
 
-![System Monitor NPU page](docs/images/npu-monitor.png)
+<p align="center"><img src="docs/images/npu-monitor.png" alt="System Monitor NPU page" width="250"></p>
 
 *The System Monitor NPU page: temperature, power, AI Core, memory and fan status.*
 
@@ -81,7 +81,7 @@ Change both passwords immediately after the first login:
 
 `SCU_Maker` does not have general sudo privileges; use `root` for system administration.
 
-![Username login screen](docs/images/login-screen.png)
+<p align="center"><img src="docs/images/login-screen.png" alt="Username login screen" width="250"></p>
 
 *Username login screen showing SCU_Maker.*
 
@@ -120,7 +120,7 @@ ssh root@192.168.0.2
 
 On macOS, you can also set the USB Ethernet interface manually to `192.168.0.1` with subnet mask `255.255.255.0` in Network settings.
 
-![SSH login logo](docs/images/ssh-login.png)
+<p align="center"><img src="docs/images/ssh-login.png" alt="SSH login logo" width="250"></p>
 
 *The SCU Maker logo, Ascend-devkit banner and welcome text shown on SSH login.*
 
