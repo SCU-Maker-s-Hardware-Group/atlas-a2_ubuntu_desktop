@@ -15,8 +15,6 @@ This repository hosts custom Ubuntu 22.04 desktop images for the **Atlas 200I DK
 </p>
 <p align="center">SCU-Maker-A2 desktop: the GNOME desktop environment and the top-bar NPU temperature display.</p>
 
-**At the current stage, the overall performance of this system (hardware + software) is approximately comparable to that of a Raspberry Pi 4B, with strong usability.**
-
 ## Releases
 
 | Release | Image base name | Status |
