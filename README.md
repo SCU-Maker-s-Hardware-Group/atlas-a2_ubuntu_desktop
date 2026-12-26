@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="110">
+  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="200">
   &nbsp;&nbsp;&nbsp;
-  <img src="docs/images/ascend-logo.png" alt="Ascend" width="96">
+  <img src="docs/images/ascend-logo.png" alt="Ascend" width="200">
 </p>
 
 # atlas-a2_ubuntu_desktop
