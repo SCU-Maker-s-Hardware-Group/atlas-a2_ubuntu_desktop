@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="110">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/images/ascend-logo.png" alt="Ascend" width="96">
+</p>
+
 # atlas-a2_ubuntu_desktop
 
 **中文** | [English](README_EN.md)
@@ -5,6 +11,10 @@
 面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 桌面版镜像，由 **SCU Maker's Hardware Group** 维护。
 
 本仓库仅维护桌面版镜像的发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
+
+![SCU-Maker-A2 桌面](docs/images/desktop.png)
+
+*SCU-Maker-A2 桌面：GNOME 桌面环境与顶部栏 NPU 温度显示。*
 
 ## 发布版本
 
@@ -35,6 +45,10 @@
 - SCU Maker 登录 Logo、Ascend-devkit 横幅和欢迎信息
 - 已清理构建依赖、软件包缓存和临时日志
 
+![System Monitor NPU 页面](docs/images/npu-monitor.png)
+
+*System Monitor 的 NPU 页面：温度、功耗、AI Core、内存和风扇状态。*
+
 ### 硬件要求
 
 - Atlas 200I DK A2（Ascend 310B）
@@ -50,13 +64,81 @@
 2. 解压：`gzip -dk atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
 3. 使用 balenaEtcher、Rufus 或 `dd` 将得到的 `.img` 写入 microSD 卡。写入前确认目标设备正确。
 4. 将卡插入 Atlas 200I DK A2 并启动。
-5. 使用 `SCU_Maker`（或 `root`）登录，并立即修改默认密码。
+5. 按下方[首次登录](#首次登录)完成登录，并立即修改默认密码。
 
 详细发布说明和校验值见 [docs/releases/desktop_2026_12_24.md](docs/releases/desktop_2026_12_24.md)。
 
+### 首次登录
+
+#### 本地桌面
+
+登录界面会列出用户 `SCU_Maker`，默认密码为 `Makers!`。`root` 账户可通过 SSH 或桌面终端中的 `su -` 使用，默认密码同样是 `Makers!`。
+
+首次登录后请立即修改密码：
+
+- 桌面用户：在终端执行 `passwd`
+- root：在终端执行 `su -` 后运行 `passwd`，或通过 SSH 登录 root 后运行 `passwd`
+
+`SCU_Maker` 没有通用 sudo 权限，系统管理请使用 root。
+
+![用户名登录界面](docs/images/login-screen.png)
+
+*用户名登录界面：用户列表包含 SCU_Maker。*
+
+#### 通过 SSH 登录（推荐使用 USB 网口）
+
+板端 `usb0` 的地址固定为 `192.168.0.2/24`。主机端的 USB-RNDIS 网卡需要配置为同一网段的地址，例如 `192.168.0.101/24`（测试环境使用的地址）或 `192.168.0.1/24`。
+
+Windows：
+
+1. 使用支持数据传输的 USB 线连接板卡和电脑。
+2. 打开“网络连接”（`ncpa.cpl`），找到 `USB RNDIS6 适配器`。
+3. 打开属性 → Internet 协议版本 4 → 使用下面的 IP 地址：
+   - IP 地址：`192.168.0.101`（或 `192.168.0.1`）
+   - 子网掩码：`255.255.255.0`
+   - 默认网关和 DNS：留空
+4. 在 PowerShell 或 CMD 中运行：
+
+   ```powershell
+   ssh root@192.168.0.2
+   ```
+
+   首次连接会询问是否信任主机密钥，输入 `yes`；默认密码为 `Makers!`。Windows 10/11 通常自带 OpenSSH 客户端，如 `ssh` 命令不可用，可在“设置 → 应用 → 可选功能”中安装 OpenSSH 客户端。
+
+也可以使用普通桌面用户：
+
+```bash
+ssh SCU_Maker@192.168.0.2
+```
+
+Linux / macOS：
+
+```bash
+sudo ip addr add 192.168.0.1/24 dev <usb-net-interface>
+ssh root@192.168.0.2
+```
+
+macOS 也可以在系统网络设置中给 USB 网卡手动配置 `192.168.0.1` 和子网掩码 `255.255.255.0`。
+
+![SSH 登录 Logo](docs/images/ssh-login.png)
+
+*SSH 登录时的 SCU Maker Logo、Ascend-devkit 横幅和欢迎信息。*
+
+#### Wi-Fi SSH（可选）
+
+如果已经在桌面连接 Wi-Fi，可在板端终端执行 `hostname -I` 查看板卡 IP，然后从同一 Wi-Fi 网络的主机执行：
+
+```bash
+ssh root@<board-ip>
+```
+
+镜像中包含构建环境保存的 Wi-Fi 配置，在共享镜像前请先删除。
+
+> 默认凭据仅用于首次登录，请立即修改。
+
 ### 安全提示
 
-当前桌面版镜像包含构建环境保存的 Wi-Fi 配置和默认账户密码。若要向组外分发镜像，请先删除已保存的 Wi-Fi 配置并修改/重置账户密码。本仓库不会保存这些密码。
+当前桌面版镜像包含构建环境保存的 Wi-Fi 配置和默认账户密码。若要向组外分发镜像，请先删除已保存的 Wi-Fi 配置并修改/重置账户密码。本仓库仅在首次登录说明中记录默认凭据，请务必在登录后立即修改。
 
 ## 镜像分发
 
@@ -76,6 +158,13 @@ README_EN.md
 LICENSE
 .gitignore
 docs/
+  images/
+    ascend-logo.png
+    desktop.png
+    login-screen.png
+    npu-monitor.png
+    scu-maker-logo.png
+    ssh-login.png
   releases/
     desktop_2026_12_24.md
 checksums/

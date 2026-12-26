@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="110">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/images/ascend-logo.png" alt="Ascend" width="96">
+</p>
+
 # atlas-a2_ubuntu_desktop
 
 [中文](README.md) | **English**
@@ -5,6 +11,10 @@
 Custom Ubuntu 22.04 desktop images for the **Atlas 200I DK A2** (Ascend 310B), maintained by **SCU Maker's Hardware Group**.
 
 This repository maintains release documentation and checksums for the desktop image. The image file itself is not committed here because GitHub's file-size limits are smaller than the compressed image. See [Image distribution](#image-distribution).
+
+![SCU-Maker-A2 desktop](docs/images/desktop.png)
+
+*SCU-Maker-A2 desktop: the GNOME desktop and the top-bar NPU temperature indicator.*
 
 ## Releases
 
@@ -35,6 +45,10 @@ A desktop Ubuntu 22.04 image for the Atlas 200I DK A2 with the Ascend NPU stack 
 - SCU Maker login logo, Ascend-devkit banner and welcome message
 - Build dependencies, package caches and temporary logs removed
 
+![System Monitor NPU page](docs/images/npu-monitor.png)
+
+*The System Monitor NPU page: temperature, power, AI Core, memory and fan status.*
+
 ### Requirements
 
 - Atlas 200I DK A2 (Ascend 310B)
@@ -50,13 +64,81 @@ A desktop Ubuntu 22.04 image for the Atlas 200I DK A2 with the Ascend NPU stack 
 2. Decompress: `gzip -dk atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
 3. Write the resulting `.img` to the microSD card with balenaEtcher, Rufus, or `dd`. Check the target device before writing.
 4. Insert the card into the Atlas 200I DK A2 and boot.
-5. Log in as `SCU_Maker` (or `root`) and change the default credentials immediately.
+5. Follow [First login](#first-login) below and change the default credentials immediately.
 
 Detailed notes and the checksum are in [docs/releases/desktop_2026_12_24.md](docs/releases/desktop_2026_12_24.md).
 
+### First login
+
+#### Local desktop
+
+The login screen lists the user `SCU_Maker`; the default password is `Makers!`. The `root` account is available over SSH or through `su -` in a desktop terminal and also uses `Makers!` by default.
+
+Change both passwords immediately after the first login:
+
+- Desktop user: run `passwd` in a terminal.
+- Root: run `su -` and then `passwd`, or log in as root over SSH and run `passwd`.
+
+`SCU_Maker` does not have general sudo privileges; use `root` for system administration.
+
+![Username login screen](docs/images/login-screen.png)
+
+*Username login screen showing SCU_Maker.*
+
+#### SSH over USB Ethernet (recommended)
+
+The board's `usb0` interface has the fixed address `192.168.0.2/24`. The host's USB-RNDIS adapter needs an address in the same subnet, such as `192.168.0.101/24` (used in testing) or `192.168.0.1/24`.
+
+Windows:
+
+1. Connect the board to the computer with a data-capable USB cable.
+2. Open "Network Connections" (`ncpa.cpl`) and find the `USB RNDIS6 Adapter`.
+3. Open Properties -> Internet Protocol Version 4 -> Use the following IP address:
+   - IP address: `192.168.0.101` (or `192.168.0.1`)
+   - Subnet mask: `255.255.255.0`
+   - Default gateway and DNS: leave blank
+4. Open PowerShell or CMD and run:
+
+   ```powershell
+   ssh root@192.168.0.2
+   ```
+
+   On the first connection, accept the host key; the default password is `Makers!`. Windows 10/11 usually includes an OpenSSH client; if `ssh` is not available, install "OpenSSH Client" from Settings -> Apps -> Optional features.
+
+You can also log in as the desktop user:
+
+```bash
+ssh SCU_Maker@192.168.0.2
+```
+
+Linux / macOS:
+
+```bash
+sudo ip addr add 192.168.0.1/24 dev <usb-net-interface>
+ssh root@192.168.0.2
+```
+
+On macOS, you can also set the USB Ethernet interface manually to `192.168.0.1` with subnet mask `255.255.255.0` in Network settings.
+
+![SSH login logo](docs/images/ssh-login.png)
+
+*The SCU Maker logo, Ascend-devkit banner and welcome text shown on SSH login.*
+
+#### SSH over Wi-Fi (optional)
+
+If Wi-Fi is already connected in the desktop, run `hostname -I` in a board terminal to get the board IP, then from a host on the same Wi-Fi network run:
+
+```bash
+ssh root@<board-ip>
+```
+
+The image contains Wi-Fi profiles from the build environment. Remove them before sharing the image.
+
+> The default credentials are documented for first login only. Change them immediately.
+
 ### Security notes
 
-The current desktop image contains a saved Wi-Fi profile from the build environment and default account passwords. Remove the saved Wi-Fi profile and change/reset the account passwords before distributing the image outside your group. The passwords are intentionally not stored in this repository.
+The current desktop image contains a saved Wi-Fi profile from the build environment and default account passwords. Remove the saved Wi-Fi profile and change/reset the account passwords before distributing the image outside your group. This repository documents the default credentials only for first login; change them immediately after logging in.
 
 ## Image distribution
 
@@ -76,6 +158,13 @@ README_EN.md
 LICENSE
 .gitignore
 docs/
+  images/
+    ascend-logo.png
+    desktop.png
+    login-screen.png
+    npu-monitor.png
+    scu-maker-logo.png
+    ssh-login.png
   releases/
     desktop_2026_12_24.md
 checksums/
