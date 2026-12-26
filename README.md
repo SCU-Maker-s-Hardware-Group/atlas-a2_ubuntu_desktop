@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="250">
+  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="500">
   &nbsp;&nbsp;&nbsp;
-  <img src="docs/images/ascend-logo.png" alt="Ascend" width="250">
+  <img src="docs/images/ascend-logo.png" alt="Ascend" width="500">
 </p>
 
 # atlas-a2_ubuntu_desktop
@@ -12,7 +12,7 @@
 
 本仓库仅维护桌面版镜像的发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
 
-<p align="center"><img src="docs/images/desktop.png" alt="SCU-Maker-A2 桌面" width="250"></p>
+<p align="center"><img src="docs/images/desktop.png" alt="SCU-Maker-A2 桌面" width="500"></p>
 
 *SCU-Maker-A2 桌面：GNOME 桌面环境与顶部栏 NPU 温度显示。*
 
@@ -45,7 +45,7 @@
 - SCU Maker 登录 Logo、Ascend-devkit 横幅和欢迎信息
 - 已清理构建依赖、软件包缓存和临时日志
 
-<p align="center"><img src="docs/images/npu-monitor.png" alt="System Monitor NPU 页面" width="250"></p>
+<p align="center"><img src="docs/images/npu-monitor.png" alt="System Monitor NPU 页面" width="500"></p>
 
 *System Monitor 的 NPU 页面：温度、功耗、AI Core、内存和风扇状态。*
 
@@ -81,7 +81,7 @@
 
 `SCU_Maker` 没有通用 sudo 权限，系统管理请使用 root。
 
-<p align="center"><img src="docs/images/login-screen.png" alt="用户名登录界面" width="250"></p>
+<p align="center"><img src="docs/images/login-screen.png" alt="用户名登录界面" width="500"></p>
 
 *用户名登录界面：用户列表包含 SCU_Maker。*
 
@@ -120,7 +120,7 @@ ssh root@192.168.0.2
 
 macOS 也可以在系统网络设置中给 USB 网卡手动配置 `192.168.0.1` 和子网掩码 `255.255.255.0`。
 
-<p align="center"><img src="docs/images/ssh-login.png" alt="SSH 登录 Logo" width="250"></p>
+<p align="center"><img src="docs/images/ssh-login.png" alt="SSH 登录 Logo" width="500"></p>
 
 *SSH 登录时的 SCU Maker Logo、Ascend-devkit 横幅和欢迎信息。*
 
