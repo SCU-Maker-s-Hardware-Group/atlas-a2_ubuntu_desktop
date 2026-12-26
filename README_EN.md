@@ -1,49 +1,45 @@
 <p align="center">
-  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="500">
+  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="150">
   &nbsp;&nbsp;&nbsp;
-  <img src="docs/images/ascend-logo.png" alt="Ascend" width="500">
+  <img src="docs/images/ascend-logo.png" alt="Ascend" width="150">
 </p>
 
 # atlas-a2_ubuntu_desktop
 
 [中文](README.md) | **English**
 
-Custom Ubuntu 22.04 desktop images for the **Atlas 200I DK A2** (Ascend 310B), maintained by **SCU Maker's Hardware Group**.
+This repository hosts custom Ubuntu 22.04 desktop images for the **Atlas 200I DK A2** (Ascend 310B), maintained by **SCU Maker's Hardware Group**. It only maintains release notes and checksums for the desktop image. Because image files exceed GitHub's file-size limits, the images themselves are not stored in this repository. See [Image distribution](#image-distribution).
 
-This repository maintains release documentation and checksums for the desktop image. The image file itself is not committed here because GitHub's file-size limits are smaller than the compressed image. See [Image distribution](#image-distribution).
-
-<p align="center"><img src="docs/images/desktop.png" alt="SCU-Maker-A2 desktop" width="500"></p>
-
-<p align="center">SCU-Maker-A2 desktop: the GNOME desktop and the top-bar NPU temperature indicator.</p>
+<p align="center">
+  <img src="docs/images/desktop.png" alt="SCU-Maker-A2 desktop" width="500">
+</p>
+<p align="center">SCU-Maker-A2 desktop: the GNOME desktop environment and the top-bar NPU temperature display.</p>
 
 ## Releases
 
 | Release | Image base name | Status |
 | --- | --- | --- |
-| 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | Available |
+| 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | Released |
 
-Release files use the `.img.gz` suffix, for example:
+Release files all use the `.img.gz` suffix, for example: `atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
 
-`atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
-
-The naming convention is:
-
-`atlas-a2-ubuntu_desktop_<YYYY_MM_DD>`
+The image naming rule is: `atlas-a2-ubuntu_desktop_<YYYY_MM_DD>`
 
 ## Desktop image - 2026-12-24
 
-A desktop Ubuntu 22.04 image for the Atlas 200I DK A2 with the Ascend NPU stack and SCU Maker customizations preloaded.
+An Ubuntu 22.04 desktop image for the Atlas 200I DK A2, preloaded with the Ascend NPU software stack and SCU Maker customizations designed for ease of use.
 
 ### Included
 
-- Ubuntu 22.04 LTS, kernel `5.10.0+`, CANN `7.0.RC1` and the Ascend NPU runtime
-- GNOME desktop with a System Monitor NPU page and a top-bar NPU temperature indicator
-- YOLOv5n NPU demo at `/home/SCU_Maker/yolo_example`
-- Intel 8265 Wi-Fi support (compiled `iwlwifi` / `iwlmvm` modules and firmware)
-- CH340/CH341 USB-serial support, including CH340C
-- Hostname `SCU-Maker-A2`
-- SCU Maker login logo, Ascend-devkit banner and welcome message
-- Build dependencies, package caches and temporary logs removed
+- Ubuntu 22.04 LTS, kernel `5.10.0+`, CANN `7.0.RC1` and the drivers required by the Ascend NPU runtime
+- GNOME desktop
+- A System Monitor source customization that adds an NPU status page
+- Top-bar indicators for CPU load, memory usage, NPU temperature and current network speed to help users track system status at a glance (click to customize)
+- A YOLOv5n NPU demo at `/home/SCU_Maker/yolo_example` to show NPU operation visually
+- Intel 8265 Wi-Fi support (2.4 GHz/5 GHz) via compiled `iwlwifi` / `iwlmvm` modules and firmware
+- CH340/CH341 USB-serial support
+- SCU Maker login logo, Ascend-devkit banner and welcome message (an Easter egg)
+- Build dependencies, package caches and temporary logs cleaned up for a lean system (suggestions welcome)
 
 <p align="center"><img src="docs/images/npu-monitor.png" alt="System Monitor NPU page" width="500"></p>
 
@@ -54,6 +50,7 @@ A desktop Ubuntu 22.04 image for the Atlas 200I DK A2 with the Ascend NPU stack 
 - Atlas 200I DK A2 (Ascend 310B)
 - microSD card: 32 GB minimum, 64 GB or larger recommended
 - Display, keyboard and mouse for desktop use, or SSH access
+- (Optional) Intel 8265HUW Wi-Fi card
 
 ### Flash and first boot
 
@@ -62,32 +59,25 @@ A desktop Ubuntu 22.04 image for the Atlas 200I DK A2 with the Ascend NPU stack 
    sha256sum -c atlas-a2-ubuntu_desktop_2026_12_24.img.gz.sha256
    ```
 2. Decompress: `gzip -dk atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
-3. Write the resulting `.img` to the microSD card with balenaEtcher, Rufus, or `dd`. Check the target device before writing.
+3. Use balenaEtcher or Rufus to write the resulting `.img` to the microSD card. Check the target device before writing.
 4. Insert the card into the Atlas 200I DK A2 and boot.
 5. Follow [First login](#first-login) below and change the default credentials immediately.
 
-Detailed notes and the checksum are in [docs/releases/desktop_2026_12_24.md](docs/releases/desktop_2026_12_24.md).
+Detailed release notes and checksums are in [docs/releases/desktop_2026_12_24_EN.md](docs/releases/desktop_2026_12_24_EN.md) or the [Chinese version](docs/releases/desktop_2026_12_24.md).
 
 ### First login
 
 #### Local desktop
 
-The login screen lists the user `SCU_Maker`; the default password is `Makers!`. The `root` account is available over SSH or through `su -` in a desktop terminal and also uses `Makers!` by default.
-
-Change both passwords immediately after the first login:
-
-- Desktop user: run `passwd` in a terminal.
-- Root: run `su -` and then `passwd`, or log in as root over SSH and run `passwd`.
-
-`SCU_Maker` does not have general sudo privileges; use `root` for system administration.
+The login screen lists the user `SCU_Maker`; the default password is `Makers!`. The `root` account is available over SSH or through `su -` in a desktop terminal and also uses the default password `Makers!`. **Change the passwords immediately after the first login!**
 
 <p align="center"><img src="docs/images/login-screen.png" alt="Username login screen" width="500"></p>
 
-<p align="center">Username login screen showing SCU_Maker.</p>
+<p align="center">Username login screen: the user list contains SCU_Maker.</p>
 
 #### SSH over USB Ethernet (recommended)
 
-The board's `usb0` interface has the fixed address `192.168.0.2/24`. The host's USB-RNDIS adapter needs an address in the same subnet, such as `192.168.0.101/24` (used in testing) or `192.168.0.1/24`.
+The board's usb0 interface has the fixed address 192.168.0.2/24. The host's USB-RNDIS adapter needs an address in the same subnet, such as 192.168.0.101/24 (the address used in the project's test environment during development) or 192.168.0.1/24.
 
 Windows:
 
@@ -118,10 +108,9 @@ sudo ip addr add 192.168.0.1/24 dev <usb-net-interface>
 ssh root@192.168.0.2
 ```
 
-On macOS, you can also set the USB Ethernet interface manually to `192.168.0.1` with subnet mask `255.255.255.0` in Network settings.
+On macOS, you can also set the USB Ethernet interface manually to `192.168.0.1` with subnet mask `255.255.255.0` in Network settings. After a successful login, you will see:
 
 <p align="center"><img src="docs/images/ssh-login.png" alt="SSH login logo" width="500"></p>
-
 <p align="center">The SCU Maker logo, Ascend-devkit banner and welcome text shown on SSH login.</p>
 
 #### SSH over Wi-Fi (optional)
@@ -132,23 +121,15 @@ If Wi-Fi is already connected in the desktop, run `hostname -I` in a board termi
 ssh root@<board-ip>
 ```
 
-The image contains Wi-Fi profiles from the build environment. Remove them before sharing the image.
-
-> The default credentials are documented for first login only. Change them immediately.
-
-### Security notes
-
-The current desktop image contains a saved Wi-Fi profile from the build environment and default account passwords. Remove the saved Wi-Fi profile and change/reset the account passwords before distributing the image outside your group. This repository documents the default credentials only for first login; change them immediately after logging in.
-
 ## Image distribution
 
-GitHub's limits are too small for this image:
+GitHub's limits are insufficient for this image:
 
 - Files in Git repositories: 100 MB per file (50 MB warning)
 - GitHub Releases: 2 GiB per asset
-- Git LFS free quota: too small for this image
+- Git LFS free quota: insufficient for this image
 
-The compressed desktop image is about 5.24 GiB (5,621,313,851 bytes), so the image binary is distributed separately. This repository only stores documentation and checksums.
+The compressed desktop image is about 5.24 GiB (5,621,313,851 bytes), so the image file is distributed separately. This repository only stores documentation and checksums.
 
 ## Repository layout
 
@@ -167,13 +148,17 @@ docs/
     ssh-login.png
   releases/
     desktop_2026_12_24.md
+    desktop_2026_12_24_EN.md
 checksums/
   atlas-a2-ubuntu_desktop_2026_12_24.img.gz.sha256
 ```
 
+## Notes
+- `SCU_Maker` does not have general sudo privileges; use `root` for system administration.
+
 ## Contributing and issues
 
-Use the repository's issue tracker for image problems, documentation fixes and feature requests. Include the board variant, image name and a short description of the test setup in bug reports.
+Use the repository's issue tracker for image problems, documentation fixes and feature suggestions. Include the board variant, image name and a short description of the test setup in bug reports.
 
 ## Credits
 

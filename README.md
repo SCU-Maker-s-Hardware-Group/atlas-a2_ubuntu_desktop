@@ -8,9 +8,7 @@
 
 **中文** | [English](README_EN.md)
 
-本仓库存放面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 桌面版镜像，由 **SCU Maker's Hardware Group** 维护。
-
-本仓库仅维护桌面版镜像的发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
+本仓库存放面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 桌面版镜像，由 **SCU Maker's Hardware Group** 维护。本仓库仅维护桌面版镜像的发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
 
 <p align="center">
   <img src="docs/images/desktop.png" alt="SCU-Maker-A2 桌面" width="500">
@@ -25,24 +23,25 @@
 | --- | --- | --- |
 | 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | 已发布 |
 
-发布文件使用 `.img.gz` 后缀，例如：`atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
+发布文件均使用 `.img.gz` 后缀，例如：`atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
 
-镜像命名规则：`atlas-a2-ubuntu_desktop_<YYYY_MM_DD>`
+镜像命名规则为：`atlas-a2-ubuntu_desktop_<YYYY_MM_DD>`
 
 ## 桌面版镜像 - 2026-12-24
 
-面向 Atlas 200I DK A2 的 Ubuntu 22.04 桌面镜像，预装昇腾 NPU 软件栈和 SCU Maker 定制内容。
+面向 Atlas 200I DK A2 的 Ubuntu 22.04 桌面镜像，预装昇腾 NPU 软件栈和 SCU Maker 面向用户友好化的定制内容。
 
 ### 包含内容
 
-- Ubuntu 22.04 LTS，内核 `5.10.0+`，CANN `7.0.RC1` 和昇腾 NPU 运行时
-- GNOME 桌面，包含 System Monitor NPU 页面和顶部栏 NPU 温度显示
-- 位于 `/home/SCU_Maker/yolo_example` 的 YOLOv5n NPU 示例
-- Intel 8265 Wi-Fi 支持（编译的 `iwlwifi` / `iwlmvm` 模块及固件）
-- CH340/CH341 USB 串口支持，包括 CH340C
-- 主机名 `SCU-Maker-A2`
-- SCU Maker 登录 Logo、Ascend-devkit 横幅和欢迎信息
-- 已清理构建依赖、软件包缓存和临时日志
+- Ubuntu 22.04 LTS，内核 `5.10.0+`，CANN `7.0.RC1` 和昇腾 NPU 运行时需要使用的驱动
+- GNOME 桌面
+- 对 System Monitor 源码进行改写后，增加 NPU 状态信息页面
+- 顶部栏对 CPU 负载、内存使用功能情况、NPU 温度、当前网速，方便用户掌握（用户可以点击进行自定义修改）
+- 位于 `/home/SCU_Maker/yolo_example` 的 YOLOv5n NPU 示例方便直观看到 NPU 工作情况
+- 通过编译 `iwlwifi` / `iwlmvm` 模块及固件，实现了对 Intel 8265 Wi-Fi 支持（2.4G/5G）
+- CH340/CH341 USB 串口支持
+- SCU Maker 登录 Logo、Ascend-devkit 横幅和欢迎信息（小彩蛋）
+- 已清理构建依赖、软件包缓存和临时日志，系统精简（欢迎提供修改建议）
 
 <p align="center"><img src="docs/images/npu-monitor.png" alt="System Monitor NPU 页面" width="500"></p>
 
@@ -53,6 +52,7 @@
 - Atlas 200I DK A2（Ascend 310B）
 - microSD 卡：最小 32 GB，推荐 64 GB 或更大
 - 桌面使用需要显示器、键盘和鼠标，或通过 SSH 访问
+- （非必须）Intel 8265HUW 网卡
 
 ### 写入与首次启动
 
@@ -61,24 +61,17 @@
    sha256sum -c atlas-a2-ubuntu_desktop_2026_12_24.img.gz.sha256
    ```
 2. 解压：`gzip -dk atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
-3. 使用 balenaEtcher、Rufus 或 `dd` 将得到的 `.img` 写入 microSD 卡。写入前确认目标设备正确。
+3. 使用 balenaEtcher 或 Rufus 将得到的 `.img` 写入 microSD 卡。写入前确认目标设备正确。
 4. 将卡插入 Atlas 200I DK A2 并启动。
 5. 按下方[首次登录](#首次登录)完成登录，并立即修改默认密码。
 
-详细发布说明和校验值见 [docs/releases/desktop_2026_12_24.md](docs/releases/desktop_2026_12_24.md)。
+详细发布说明和校验值见 [docs/releases/desktop_2026_12_24.md](docs/releases/desktop_2026_12_24.md)（中文）或 [English version](docs/releases/desktop_2026_12_24_EN.md)。
 
 ### 首次登录
 
 #### 本地桌面
 
-登录界面会列出用户 `SCU_Maker`，默认密码为 `Makers!`。`root` 账户可通过 SSH 或桌面终端中的 `su -` 使用，默认密码同样是 `Makers!`。
-
-首次登录后请立即修改密码：
-
-- 桌面用户：在终端执行 `passwd`
-- root：在终端执行 `su -` 后运行 `passwd`，或通过 SSH 登录 root 后运行 `passwd`
-
-`SCU_Maker` 没有通用 sudo 权限，系统管理请使用 root。
+登录界面会列出用户 `SCU_Maker`，默认密码为 `Makers!`。`root` 账户可通过 SSH 或桌面终端中的 `su -` 使用，默认密码同样是 `Makers!`。**首次登录后请立即修改密码！！！**
 
 <p align="center"><img src="docs/images/login-screen.png" alt="用户名登录界面" width="500"></p>
 
@@ -86,7 +79,7 @@
 
 #### 通过 SSH 登录（推荐使用 USB 网口）
 
-板端 `usb0` 的地址固定为 `192.168.0.2/24`。主机端的 USB-RNDIS 网卡需要配置为同一网段的地址，例如 `192.168.0.101/24`（测试环境使用的地址）或 `192.168.0.1/24`。
+板端 `usb0` 的地址固定为 `192.168.0.2/24`。主机端的 USB-RNDIS 网卡需要配置为同一网段的地址，例如 `192.168.0.101/24`（项目开发过程中测试环境使用的地址）或 `192.168.0.1/24`。
 
 Windows：
 
@@ -117,10 +110,9 @@ sudo ip addr add 192.168.0.1/24 dev <usb-net-interface>
 ssh root@192.168.0.2
 ```
 
-macOS 也可以在系统网络设置中给 USB 网卡手动配置 `192.168.0.1` 和子网掩码 `255.255.255.0`。
+macOS 也可以在系统网络设置中给 USB 网卡手动配置 `192.168.0.1` 和子网掩码 `255.255.255.0`。登录成功后，将看到如下画面：
 
 <p align="center"><img src="docs/images/ssh-login.png" alt="SSH 登录 Logo" width="500"></p>
-
 <p align="center">SSH 登录时的 SCU Maker Logo、Ascend-devkit 横幅和欢迎信息。</p>
 
 #### Wi-Fi SSH（可选）
@@ -130,14 +122,6 @@ macOS 也可以在系统网络设置中给 USB 网卡手动配置 `192.168.0.1` 
 ```bash
 ssh root@<board-ip>
 ```
-
-镜像中包含构建环境保存的 Wi-Fi 配置，在共享镜像前请先删除。
-
-> 默认凭据仅用于首次登录，请立即修改。
-
-### 安全提示
-
-当前桌面版镜像包含构建环境保存的 Wi-Fi 配置和默认账户密码。若要向组外分发镜像，请先删除已保存的 Wi-Fi 配置并修改/重置账户密码。本仓库仅在首次登录说明中记录默认凭据，请务必在登录后立即修改。
 
 ## 镜像分发
 
@@ -166,9 +150,13 @@ docs/
     ssh-login.png
   releases/
     desktop_2026_12_24.md
+    desktop_2026_12_24_EN.md
 checksums/
   atlas-a2-ubuntu_desktop_2026_12_24.img.gz.sha256
 ```
+
+## 注意事项
+- `SCU_Maker` 没有通用 sudo 权限，系统管理请使用 root。
 
 ## 贡献与问题反馈
 
