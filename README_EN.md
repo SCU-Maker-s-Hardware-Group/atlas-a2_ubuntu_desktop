@@ -1,6 +1,6 @@
 <p align="center">
   <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="150">
-  &nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="docs/images/ascend-logo.png" alt="Ascend" width="150">
 </p>
 
@@ -14,6 +14,8 @@ This repository hosts custom Ubuntu 22.04 desktop images for the **Atlas 200I DK
   <img src="docs/images/desktop.png" alt="SCU-Maker-A2 desktop" width="500">
 </p>
 <p align="center">SCU-Maker-A2 desktop: the GNOME desktop environment and the top-bar NPU temperature display.</p>
+
+**At the current stage, the overall performance of this system (hardware + software) is approximately comparable to that of a Raspberry Pi 4B, with strong usability.**
 
 ## Releases
 
@@ -127,9 +129,8 @@ GitHub's limits are insufficient for this image:
 
 - Files in Git repositories: 100 MB per file (50 MB warning)
 - GitHub Releases: 2 GiB per asset
-- Git LFS free quota: insufficient for this image
 
-The compressed desktop image is about 5.24 GiB (5,621,313,851 bytes), so the image file is distributed separately. This repository only stores documentation and checksums.
+The compressed desktop image is approximately 5.24 GiB (5,621,313,851 bytes). **The image is provided for learning and exchange purposes only, not for commercial use, and is not distributed through public networks. To obtain the image, please bring valid student identification to the SCU Maker venue and contact us.**
 
 ## Repository layout
 

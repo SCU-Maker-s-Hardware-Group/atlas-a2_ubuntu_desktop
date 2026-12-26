@@ -1,6 +1,6 @@
 <p align="center">
   <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="150">
-  &nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="docs/images/ascend-logo.png" alt="Ascend" width="150">
 </p>
 
@@ -8,14 +8,14 @@
 
 **中文** | [English](README_EN.md)
 
-本仓库存放面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 桌面版镜像，由 **SCU Maker's Hardware Group** 维护。本仓库仅维护桌面版镜像的发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
+本仓库存放面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 桌面版镜像，由 **SCU Maker's Hardware Group** 维护。本仓库仅维护桌面版镜像的发布说明和校验值。由于各种原因，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
 
 <p align="center">
   <img src="docs/images/desktop.png" alt="SCU-Maker-A2 桌面" width="500">
 </p>
 <p align="center">SCU-Maker-A2 桌面：GNOME 桌面环境与顶部栏 NPU 温度显示。</p>
 
-
+**就当前阶段而言，本系统（硬件+软件）的整体性能约相当于树莓派 4B，具备很强的可用性。**
 
 ## 发布版本
 
@@ -129,9 +129,8 @@ GitHub 的限制不足以存放该镜像：
 
 - Git 仓库中的单个文件：100 MB（50 MB 警告）
 - GitHub Releases：单个附件 2 GiB
-- Git LFS 免费额度：不足以保存该镜像
 
-桌面版镜像压缩后约为 5.24 GiB（5,621,313,851 字节），因此镜像文件单独分发。本仓库只保存文档和校验值。
+卓面版镜像压缩后约为 5.24 GiB（5,621,313,851 字节）。**镜像文件仅用于学习与交流，不作商业用途，且不通过公开网络分发。如需获取镜像，请携带有效学生证明，前往 SCU Maker 场地联系我们领取试用。**
 
 ## 仓库结构
 
