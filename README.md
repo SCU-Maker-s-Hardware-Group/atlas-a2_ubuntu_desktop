@@ -1,17 +1,16 @@
-# atlas-a2_ubuntu
+# atlas-a2_ubuntu_desktop
 
 **中文** | [English](README_EN.md)
 
-面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 镜像，由 **SCU Maker's Hardware Group** 维护。
+面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 桌面版镜像，由 **SCU Maker's Hardware Group** 维护。
 
-本仓库用于保存发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
+本仓库仅维护桌面版镜像的发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
 
-## 镜像
+## 发布版本
 
-| 变体 | 发布日期 | 镜像基础名 | 状态 |
-| --- | --- | --- | --- |
-| 桌面版 | 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | 已发布 |
-| 服务器版 | 待定 | `atlas-a2-ubuntu_server_<YYYY_MM_DD>` | 计划中 |
+| 发布日期 | 镜像基础名 | 状态 |
+| --- | --- | --- |
+| 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | 已发布 |
 
 发布文件使用 `.img.gz` 后缀，例如：
 
@@ -19,7 +18,7 @@
 
 镜像命名规则：
 
-`atlas-a2-ubuntu_<variant>_<YYYY_MM_DD>`
+`atlas-a2-ubuntu_desktop_<YYYY_MM_DD>`
 
 ## 桌面版镜像 - 2026-12-24
 
@@ -59,13 +58,9 @@
 
 当前桌面版镜像包含构建环境保存的 Wi-Fi 配置和默认账户密码。若要向组外分发镜像，请先删除已保存的 Wi-Fi 配置并修改/重置账户密码。本仓库不会保存这些密码。
 
-## 服务器版镜像（计划中）
-
-计划推出无桌面环境的服务器版镜像，沿用相同的 Ubuntu/NPU 基础环境，不使用桌面环境，并遵循 `atlas-a2-ubuntu_server_<YYYY_MM_DD>` 的命名规则。暂未确定发布日期。
-
 ## 镜像分发
 
-GitHub 的限制不足以存放这些镜像：
+GitHub 的限制不足以存放该镜像：
 
 - Git 仓库中的单个文件：100 MB（50 MB 警告）
 - GitHub Releases：单个附件 2 GiB
@@ -83,14 +78,13 @@ LICENSE
 docs/
   releases/
     desktop_2026_12_24.md
-  server.md
 checksums/
   atlas-a2-ubuntu_desktop_2026_12_24.img.gz.sha256
 ```
 
 ## 贡献与问题反馈
 
-使用仓库的 Issue 跟踪器反馈镜像问题、文档修正和服务器版路线图。提交问题时请附上开发板型号、镜像名称和测试环境简介。
+使用仓库的 Issue 跟踪器反馈镜像问题、文档修正和功能建议。提交问题时请附上开发板型号、镜像名称和测试环境简介。
 
 ## 致谢
 

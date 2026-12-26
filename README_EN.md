@@ -1,17 +1,16 @@
-# atlas-a2_ubuntu
+# atlas-a2_ubuntu_desktop
 
 [中文](README.md) | **English**
 
-Custom Ubuntu 22.04 images for the **Atlas 200I DK A2** (Ascend 310B), maintained by **SCU Maker's Hardware Group**.
+Custom Ubuntu 22.04 desktop images for the **Atlas 200I DK A2** (Ascend 310B), maintained by **SCU Maker's Hardware Group**.
 
-This repository holds release documentation and checksums. The image files themselves are not committed here because GitHub's file-size limits are smaller than the compressed images. See [Image distribution](#image-distribution).
+This repository maintains release documentation and checksums for the desktop image. The image file itself is not committed here because GitHub's file-size limits are smaller than the compressed image. See [Image distribution](#image-distribution).
 
-## Images
+## Releases
 
-| Variant | Release | Image base name | Status |
-| --- | --- | --- | --- |
-| Desktop | 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | Available |
-| Server | TBD | `atlas-a2-ubuntu_server_<YYYY_MM_DD>` | Planned |
+| Release | Image base name | Status |
+| --- | --- | --- |
+| 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | Available |
 
 Release files use the `.img.gz` suffix, for example:
 
@@ -19,7 +18,7 @@ Release files use the `.img.gz` suffix, for example:
 
 The naming convention is:
 
-`atlas-a2-ubuntu_<variant>_<YYYY_MM_DD>`
+`atlas-a2-ubuntu_desktop_<YYYY_MM_DD>`
 
 ## Desktop image - 2026-12-24
 
@@ -59,19 +58,15 @@ Detailed notes and the checksum are in [docs/releases/desktop_2026_12_24.md](doc
 
 The current desktop image contains a saved Wi-Fi profile from the build environment and default account passwords. Remove the saved Wi-Fi profile and change/reset the account passwords before distributing the image outside your group. The passwords are intentionally not stored in this repository.
 
-## Server image (planned)
-
-A headless server variant is planned. It will use the same Ubuntu/NPU baseline without the desktop environment and follow the naming rule `atlas-a2-ubuntu_server_<YYYY_MM_DD>`. No release date is set yet.
-
 ## Image distribution
 
-GitHub's limits are too small for these images:
+GitHub's limits are too small for this image:
 
 - Files in Git repositories: 100 MB per file (50 MB warning)
 - GitHub Releases: 2 GiB per asset
 - Git LFS free quota: too small for this image
 
-The compressed desktop image is about 5.24 GiB (5,621,313,851 bytes), so image binaries are distributed separately. This repository only stores documentation and checksums.
+The compressed desktop image is about 5.24 GiB (5,621,313,851 bytes), so the image binary is distributed separately. This repository only stores documentation and checksums.
 
 ## Repository layout
 
@@ -83,14 +78,13 @@ LICENSE
 docs/
   releases/
     desktop_2026_12_24.md
-  server.md
 checksums/
   atlas-a2-ubuntu_desktop_2026_12_24.img.gz.sha256
 ```
 
 ## Contributing and issues
 
-Use the repository's issue tracker for image problems, documentation fixes and the server-edition roadmap. Include the board variant, image name and a short description of the test setup in bug reports.
+Use the repository's issue tracker for image problems, documentation fixes and feature requests. Include the board variant, image name and a short description of the test setup in bug reports.
 
 ## Credits
 
