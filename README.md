@@ -1,20 +1,23 @@
 <p align="center">
-  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="500">
+  <img src="docs/images/scu-maker-logo.png" alt="SCU Maker" width="150">
   &nbsp;&nbsp;&nbsp;
-  <img src="docs/images/ascend-logo.png" alt="Ascend" width="500">
+  <img src="docs/images/ascend-logo.png" alt="Ascend" width="150">
 </p>
 
 # atlas-a2_ubuntu_desktop
 
 **中文** | [English](README_EN.md)
 
-面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 桌面版镜像，由 **SCU Maker's Hardware Group** 维护。
+本仓库存放面向 **Atlas 200I DK A2**（Ascend 310B）的定制 Ubuntu 22.04 桌面版镜像，由 **SCU Maker's Hardware Group** 维护。
 
 本仓库仅维护桌面版镜像的发布说明和校验值。由于镜像文件超过 GitHub 的文件大小限制，镜像文件本身不存放在本仓库中，详见[镜像分发](#镜像分发)。
 
-<p align="center"><img src="docs/images/desktop.png" alt="SCU-Maker-A2 桌面" width="500"></p>
+<p align="center">
+  <img src="docs/images/desktop.png" alt="SCU-Maker-A2 桌面" width="500">
+</p>
+<p align="center">SCU-Maker-A2 桌面：GNOME 桌面环境与顶部栏 NPU 温度显示。</p>
 
-*SCU-Maker-A2 桌面：GNOME 桌面环境与顶部栏 NPU 温度显示。*
+
 
 ## 发布版本
 
@@ -22,13 +25,9 @@
 | --- | --- | --- |
 | 2026-12-24 | `atlas-a2-ubuntu_desktop_2026_12_24` | 已发布 |
 
-发布文件使用 `.img.gz` 后缀，例如：
+发布文件使用 `.img.gz` 后缀，例如：`atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
 
-`atlas-a2-ubuntu_desktop_2026_12_24.img.gz`
-
-镜像命名规则：
-
-`atlas-a2-ubuntu_desktop_<YYYY_MM_DD>`
+镜像命名规则：`atlas-a2-ubuntu_desktop_<YYYY_MM_DD>`
 
 ## 桌面版镜像 - 2026-12-24
 
@@ -47,7 +46,7 @@
 
 <p align="center"><img src="docs/images/npu-monitor.png" alt="System Monitor NPU 页面" width="500"></p>
 
-*System Monitor 的 NPU 页面：温度、功耗、AI Core、内存和风扇状态。*
+<p align="center">System Monitor 的 NPU 页面：温度、功耗、AI Core、内存和风扇状态。</p>
 
 ### 硬件要求
 
@@ -83,7 +82,7 @@
 
 <p align="center"><img src="docs/images/login-screen.png" alt="用户名登录界面" width="500"></p>
 
-*用户名登录界面：用户列表包含 SCU_Maker。*
+<p align="center">用户名登录界面：用户列表包含 SCU_Maker。</p>
 
 #### 通过 SSH 登录（推荐使用 USB 网口）
 
@@ -122,7 +121,7 @@ macOS 也可以在系统网络设置中给 USB 网卡手动配置 `192.168.0.1` 
 
 <p align="center"><img src="docs/images/ssh-login.png" alt="SSH 登录 Logo" width="500"></p>
 
-*SSH 登录时的 SCU Maker Logo、Ascend-devkit 横幅和欢迎信息。*
+<p align="center">SSH 登录时的 SCU Maker Logo、Ascend-devkit 横幅和欢迎信息。</p>
 
 #### Wi-Fi SSH（可选）
 

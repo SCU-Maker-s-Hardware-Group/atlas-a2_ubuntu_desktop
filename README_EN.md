@@ -14,7 +14,7 @@ This repository maintains release documentation and checksums for the desktop im
 
 <p align="center"><img src="docs/images/desktop.png" alt="SCU-Maker-A2 desktop" width="500"></p>
 
-*SCU-Maker-A2 desktop: the GNOME desktop and the top-bar NPU temperature indicator.*
+<p align="center">SCU-Maker-A2 desktop: the GNOME desktop and the top-bar NPU temperature indicator.</p>
 
 ## Releases
 
@@ -47,7 +47,7 @@ A desktop Ubuntu 22.04 image for the Atlas 200I DK A2 with the Ascend NPU stack 
 
 <p align="center"><img src="docs/images/npu-monitor.png" alt="System Monitor NPU page" width="500"></p>
 
-*The System Monitor NPU page: temperature, power, AI Core, memory and fan status.*
+<p align="center">The System Monitor NPU page: temperature, power, AI Core, memory and fan status.</p>
 
 ### Requirements
 
@@ -83,7 +83,7 @@ Change both passwords immediately after the first login:
 
 <p align="center"><img src="docs/images/login-screen.png" alt="Username login screen" width="500"></p>
 
-*Username login screen showing SCU_Maker.*
+<p align="center">Username login screen showing SCU_Maker.</p>
 
 #### SSH over USB Ethernet (recommended)
 
@@ -122,7 +122,7 @@ On macOS, you can also set the USB Ethernet interface manually to `192.168.0.1` 
 
 <p align="center"><img src="docs/images/ssh-login.png" alt="SSH login logo" width="500"></p>
 
-*The SCU Maker logo, Ascend-devkit banner and welcome text shown on SSH login.*
+<p align="center">The SCU Maker logo, Ascend-devkit banner and welcome text shown on SSH login.</p>
 
 #### SSH over Wi-Fi (optional)
 
